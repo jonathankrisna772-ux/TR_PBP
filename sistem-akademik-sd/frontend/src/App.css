@@ -1,0 +1,75 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { margin: 0; background: #f3f6fa; color: #1e293b; }
+
+/* Layout */
+.app-container { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: #0f172a; color: #fff; display: flex; flex-direction: column; padding: 20px; }
+.brand h2 { margin: 0; color: #38bdf8; }
+.brand p { margin: 4px 0 20px; font-size: 12px; color: #94a3b8; }
+.nav-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.nav-link { color: #cbd5e1; text-decoration: none; padding: 10px 14px; border-radius: 6px; transition: 0.2s; }
+.nav-link:hover, .nav-link.active { background: #1e293b; color: #fff; font-weight: 600; }
+.sidebar-footer { border-top: 1px solid #334155; padding-top: 15px; }
+.user-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.badge { background: #0284c7; padding: 2px 8px; border-radius: 12px; font-size: 11px; }
+.main-content { flex: 1; padding: 28px; overflow-x: auto; }
+
+/* Login */
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a, #1d4ed8); }
+.login-card { background: #fff; padding: 32px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.login-card h2 { margin: 0 0 6px; text-align: center; }
+.subtitle { text-align: center; color: #64748b; margin-bottom: 20px; font-size: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+.alert-error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; }
+.login-hint { margin-top: 14px; text-align: center; color: #64748b; }
+
+/* Cards & Dashboard */
+.card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.stat-card { padding: 20px; border-radius: 10px; color: #fff; }
+.stat-card.blue { background: #2563eb; }
+.stat-card.green { background: #16a34a; }
+.stat-card.orange { background: #ea580c; }
+.stat-card.purple { background: #7c3aed; }
+.stat-number { font-size: 32px; font-weight: bold; margin: 8px 0 0; }
+
+/* Forms & Buttons */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+input, select { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+.form-actions { display: flex; gap: 8px; align-items: center; }
+button { cursor: pointer; border: none; border-radius: 6px; padding: 9px 16px; font-weight: 600; font-size: 14px; }
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-success { background: #16a34a; color: #fff; }
+.btn-warning { background: #f59e0b; color: #fff; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn-secondary { background: #64748b; color: #fff; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.full-width { width: 100%; }
+
+/* Tables */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+.predikat { padding: 3px 8px; border-radius: 4px; font-weight: bold; color: #fff; }
+.p-A { background: #16a34a; }
+.p-B { background: #2563eb; }
+.p-C { background: #d97706; }
+.p-D { background: #dc2626; }
+
+/* Raport & Print */
+.raport-sheet { padding: 36px; max-width: 850px; margin: 0 auto; }
+.raport-header { text-align: center; }
+.raport-header h2, .raport-header h3 { margin: 4px 0; }
+.raport-meta { display: flex; justify-content: space-between; margin: 16px 0; }
+.raport-table th, .raport-table td { border: 1px solid #334155; }
+.small-table { width: 320px; }
+.raport-signatures { display: flex; justify-content: space-between; margin-top: 48px; text-align: center; }
+.sign-space { height: 70px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body, .main-content { background: #fff; padding: 0; margin: 0; }
+  .raport-sheet { box-shadow: none; padding: 0; max-width: 100%; }
+}
