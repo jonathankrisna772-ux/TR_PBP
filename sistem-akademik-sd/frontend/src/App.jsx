@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ToastProvider } from './components/UI';
 import Layout from './components/Layout';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -19,18 +20,21 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/siswa" element={<ProtectedRoute><SiswaPage /></ProtectedRoute>} />
-        <Route path="/guru" element={<ProtectedRoute><GuruPage /></ProtectedRoute>} />
-        <Route path="/kelas" element={<ProtectedRoute><KelasPage /></ProtectedRoute>} />
-        <Route path="/mapel" element={<ProtectedRoute><MapelPage /></ProtectedRoute>} />
-        <Route path="/nilai" element={<ProtectedRoute><NilaiPage /></ProtectedRoute>} />
-        <Route path="/absensi" element={<ProtectedRoute><AbsensiPage /></ProtectedRoute>} />
-        <Route path="/raport" element={<ProtectedRoute><RaportPage /></ProtectedRoute>} />
-      </Routes>
-    </BrowserRouter>
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/siswa" element={<ProtectedRoute><SiswaPage /></ProtectedRoute>} />
+          <Route path="/guru" element={<ProtectedRoute><GuruPage /></ProtectedRoute>} />
+          <Route path="/kelas" element={<ProtectedRoute><KelasPage /></ProtectedRoute>} />
+          <Route path="/mapel" element={<ProtectedRoute><MapelPage /></ProtectedRoute>} />
+          <Route path="/nilai" element={<ProtectedRoute><NilaiPage /></ProtectedRoute>} />
+          <Route path="/absensi" element={<ProtectedRoute><AbsensiPage /></ProtectedRoute>} />
+          <Route path="/raport" element={<ProtectedRoute><RaportPage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ToastProvider>
   );
 }

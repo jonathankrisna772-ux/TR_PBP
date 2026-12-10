@@ -41,18 +41,14 @@ const seedDefaultUsers = async () => {
   }
 };
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 const startServer = async () => {
   await seedDefaultUsers();
 
   app.listen(PORT, (err) => {
     if (err) {
-      if (err.code === 'EADDRINUSE') {
-        console.error(`Port ${PORT} sedang dipakai proses lain. Tutup proses lama atau ganti PORT di .env.`);
-      } else {
-        console.error(`Gagal menjalankan server di port ${PORT}:`, err.message);
-      }
+      console.error(`Gagal menjalankan server di port ${PORT}:`, err.message);
       process.exit(1);
     }
     console.log(`Server backend berjalan di http://localhost:${PORT}`);

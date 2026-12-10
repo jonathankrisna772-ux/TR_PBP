@@ -22,13 +22,24 @@ export default function Layout({ children }) {
     { path: '/raport', label: 'Cetak Raport' },
   ];
 
+  const today = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
   return (
     <div className="app-container">
       <aside className="sidebar no-print">
-        <div className="brand">
-          <h2>SIAKAD SD</h2>
-          <p>Sistem Akademik & Raport</p>
+        <div className="brand-box">
+          <img src="/logo-wareg.png" alt="Logo Wareg Studio" className="brand-logo" />
+          <div className="brand-text">
+            <h2>SIAKAD SD</h2>
+            <p>WAREG STUDIO</p>
+          </div>
         </div>
+
         <nav className="nav-menu">
           {menus.map((m) => (
             <Link
@@ -36,13 +47,23 @@ export default function Layout({ children }) {
               to={m.path}
               className={`nav-link ${location.pathname === m.path ? 'active' : ''}`}
             >
-              {m.label}
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  background: location.pathname === m.path ? '#141414' : '#ff8c00',
+                  flexShrink: 0,
+                }}
+              />
+              <span>{m.label}</span>
             </Link>
           ))}
         </nav>
+
         <div className="sidebar-footer">
           <div className="user-info">
-            <strong>{user.nama}</strong>
+            <span className="user-name">{user.nama || 'Pengguna'}</span>
             <span className="badge">{user.role?.toUpperCase()}</span>
           </div>
           <button onClick={handleLogout} className="btn-danger full-width">
@@ -50,7 +71,16 @@ export default function Layout({ children }) {
           </button>
         </div>
       </aside>
-      <main className="main-content">{children}</main>
+
+      <div className="content-wrapper">
+        <header className="topbar no-print">
+          <div className="topbar-title">
+            Sistem Informasi Akademik & Raport SD <span>• Wareg Studio</span>
+          </div>
+          <div className="topbar-date">{today}</div>
+        </header>
+        <main className="main-content">{children}</main>
+      </div>
     </div>
   );
 }
