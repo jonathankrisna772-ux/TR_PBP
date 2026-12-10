@@ -3,6 +3,7 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
+const { verifyToken, addToBlacklist } = require('../middleware/authMiddleware');
 
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
@@ -47,6 +48,14 @@ router.post('/login', async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: 'Terjadi kesalahan server', error: err.message });
   }
+});
+
+router.post('/logout', verifyToken, (req, res) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  addToBlacklist(token);
+  res.json({ message: 'Logout berhasil. Token telah dinonaktifkan.' });
 });
 
 module.exports = router;
